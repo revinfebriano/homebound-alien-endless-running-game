@@ -1,0 +1,21 @@
+# Editor & OS noise
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# Editor folders
+.vscode/
+.idea/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Dependencies / build output (not used yet, but keeps the repo clean if added)
+node_modules/
+dist/
+build/
+
+# Local test artifacts
+*.local

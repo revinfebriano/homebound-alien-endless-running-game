@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#cfe8f2" />
+    <title>HOMEBOUND</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main id="game" aria-label="HOMEBOUND endless runner game">
+      <canvas
+        id="scene"
+        aria-label="A little alien running across an endless bridge"
+      ></canvas>
+
+      <div class="hud" aria-label="Status">
+        <div class="hud-pill">
+          <span class="hud-item" title="Jarak">
+            <small>Jarak</small>
+            <span id="score" aria-label="Jarak">00000</span>
+          </span>
+          <span class="hud-sep" aria-hidden="true"></span>
+          <span class="hud-item" title="Orb">
+            <small>Orb</small>
+            <span id="orbs" aria-label="Orb">0</span>
+          </span>
+          <span class="hud-sep" aria-hidden="true"></span>
+          <span class="hud-item hud-item--best" title="Terbaik">
+            <small>Terbaik</small>
+            <span id="best" aria-label="Rekor terbaik">00000</span>
+          </span>
+        </div>
+        <div class="hud-controls">
+          <button
+            class="icon-button"
+            id="soundButton"
+            aria-label="Matikan suara"
+            aria-pressed="true"
+            title="Suara (M)"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path class="ic-speaker" d="M4 9.5h3.2L12 5.4v13.2L7.2 14.5H4z" />
+              <path class="ic-wave w1" d="M15.2 9a4.2 4.2 0 0 1 0 6" />
+              <path class="ic-wave w2" d="M17.9 6.4a7.8 7.8 0 0 1 0 11.2" />
+              <path class="ic-slash" d="M15 9.5l5 5m0-5l-5 5" />
+            </svg>
+          </button>
+          <button
+            class="icon-button"
+            id="pauseButton"
+            aria-label="Jeda"
+            title="Jeda (P)"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect class="ic-pause" x="7" y="5.5" width="3.4" height="13" rx="1.4" />
+              <rect class="ic-pause" x="13.6" y="5.5" width="3.4" height="13" rx="1.4" />
+              <path class="ic-play" d="M8.5 5.8L18 12l-9.5 6.2z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="screen" id="titleScreen">
+        <div class="title-block">
+          <p class="eyebrow">Endless Bridge Run</p>
+          <h1 class="title">HOMEBOUND</h1>
+          <p class="hint">
+            <kbd>SPACE</kbd> untuk mulai <span class="dot">·</span> ketuk layar
+            di ponsel
+          </p>
+        </div>
+      </div>
+
+      <div class="screen hidden" id="pauseScreen">
+        <div class="title-block">
+          <p class="eyebrow">Berhenti sebentar</p>
+          <h2 class="title title--sm">JEDA</h2>
+          <p class="hint">
+            <kbd>SPACE</kbd> untuk lanjut <span class="dot">·</span>
+            <kbd>P</kbd> untuk jeda
+          </p>
+        </div>
+      </div>
+
+      <div class="screen hidden" id="overScreen">
+        <div class="result" role="status">
+          <p class="eyebrow">Perjalanan berakhir</p>
+          <h2 class="title title--sm">LARI BERAKHIR</h2>
+          <div class="result-rows">
+            <p class="result-row">
+              <span>Jarak</span><strong id="finalScore">0</strong>
+            </p>
+            <p class="result-row">
+              <span>Orb</span><strong id="finalOrbs">0</strong>
+            </p>
+            <p class="result-row result-row--best">
+              <span>Terbaik</span><strong id="bestScore">00000</strong>
+            </p>
+          </div>
+          <p class="hint">
+            <kbd>SPACE</kbd> untuk coba lagi
+          </p>
+        </div>
+      </div>
+    </main>
+    <script src="script.js" defer></script>
+  </body>
+</html>
